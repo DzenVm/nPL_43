@@ -147,7 +147,7 @@ describe("proxy routing", () => {
     const fetchMock = decisionResponse("allow");
     vi.stubGlobal("fetch", fetchMock);
     await runProxy("https://blimjoo.biz/?gclid=123abc", "AdsBot-Google");
-    const request = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    const request = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
     expect(request.client.ip).toBe("203.0.113.10");
     expect(request.client.user_agent).toBe("AdsBot-Google");
     expect(request.client.headers).toMatchObject({
@@ -172,7 +172,7 @@ describe("proxy routing", () => {
         "x-tds-cf-verified": "cf-proxy-secret",
       },
     );
-    const request = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    const request = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
     expect(request.client.ip).toBe("188.125.171.218");
   });
 
@@ -186,7 +186,7 @@ describe("proxy routing", () => {
       "GET",
       { "cf-connecting-ip": "188.125.171.218" },
     );
-    const request = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    const request = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
     expect(request.client.ip).toBe("203.0.113.10");
   });
 

@@ -67,7 +67,7 @@ const palladiumHeaderNames = [
 
 function firstValidIp(...values: Array<string | null>) {
   for (const value of values) {
-    const candidate = value?.split(",", 1)[0].trim() ?? "";
+    const candidate = value?.split(",", 1)[0]?.trim() ?? "";
     if (candidate !== "" && isIP(candidate) !== 0) return candidate;
   }
   return "";
@@ -102,7 +102,7 @@ function clientContext(
   );
 
   return {
-    ip: forwardedIp.split(",", 1)[0].trim(),
+    ip: forwardedIp.split(",", 1)[0]?.trim() ?? "",
     host: boundedHeader(request.headers.get("host") ?? request.nextUrl.hostname, 253),
     user_agent: boundedHeader(request.headers.get("user-agent"), 512) || "unknown",
     accept: boundedHeader(request.headers.get("accept"), 512),

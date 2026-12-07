@@ -38,7 +38,7 @@ export function extractTrackingParameters(
 
     // Drop an ambiguous/invalid identifier; another valid identifier may still
     // establish the advertising entry.
-    if (values.length !== 1 || !isValidValue(name, values[0])) continue;
+    if (values.length !== 1 || values[0] === undefined || !isValidValue(name, values[0])) continue;
 
     tracking[name] = values[0];
     totalLength += Buffer.byteLength(values[0], "utf8");
@@ -53,7 +53,7 @@ export function extractTrackingParameters(
     }
 
     const values = searchParams.getAll(name);
-    if (values.length !== 1 || !isValidValue(name, values[0])) continue;
+    if (values.length !== 1 || values[0] === undefined || !isValidValue(name, values[0])) continue;
     const valueBytes = Buffer.byteLength(values[0], "utf8");
     if (totalLength + valueBytes > TOTAL_VALUE_MAX_LENGTH) continue;
 
