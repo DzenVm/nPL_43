@@ -7,10 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "generate:icons": "node scripts/generate-icons.mjs"
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "test:tds": "vitest run tests/tds",
+    "test:tds:bundle": "node scripts/check-client-bundle.mjs",
+    "test:tds:foundation": "node scripts/check-clean-foundation.mjs"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=24"
   },
   "dependencies": {
     "next": "16.3.5",
@@ -25,6 +28,7 @@
     "@types/react-dom": "^19.2.1",
     "eslint": "^9.18.0",
     "eslint-config-next": "16.3.5",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vitest": "3.2.6"
   }
 }
